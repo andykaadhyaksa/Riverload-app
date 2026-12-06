@@ -1,0 +1,210 @@
+RiverLoad PWA (6 Desember 2026) — "Isi dari proyek aktif" memakai Usulan Baku Mutu
+
+Simulasi Neraca Massa > Langkah 1 > tombol "Isi dari proyek aktif":
+ - Konsentrasi tiap sumber air limbah sekarang diambil dari Usulan BM (menu Usulan Baku Mutu) untuk sumber yang
+   ditandai "Diusulkan" dan nilainya terisi. Sumber yang belum diusulkan tetap memakai C aktual (aturan yang sama
+   dengan perhitungan CR dan alokasi beban di menu Usulan Baku Mutu).
+ - Notifikasi menyebut berapa sumber yang memakai Usulan BM dan berapa yang memakai C aktual.
+ - Debit, parameter, kelas, dan C hulu tidak berubah.
+
+RiverLoad PWA (6 Desember 2026) — Gaya partikel yang menyatu dengan sungai
+
+Simulasi Neraca Massa > Langkah 3 > panel Tampilan > "Gaya partikel zat":
+ - Tiga gaya baru: "Tinta / pewarna (menyatu)" (gumpalan lembut yang membesar dan memudar sehingga membentuk plume),
+   "Cahaya (berpendar)" (pendar aditif, jelas di latar gelap), dan "Riak air" (cincin elips yang melebar; pipih
+   mengikuti sudut kamera di 3D).
+ - Menu baru "Warna partikel": "Warna sumber" (bawaan) atau "Campur dengan warna sungai" (warna sumber dicampur
+   dengan warna peta warna di posisi partikel, jadi partikel ikut menyatu dengan konsentrasi/peta yang dipilih).
+   Pencampuran warna berlaku di tampilan 3D; cadangan 2D tetap memakai warna sumber.
+
+RiverLoad PWA (6 Desember 2026) — Gaya partikel zat di Simulasi Neraca Massa
+
+Simulasi Neraca Massa > Langkah 3 > panel Tampilan, di bawah "Partikel":
+ - Menu baru "Gaya partikel zat": Bulat (bawaan), Jejak (komet), Kabut / asap, Panah arah aliran, Gelembung (cincin),
+   Tetesan, Belah ketupat, dan "Beda bentuk tiap sumber" (bentuk berbeda per sumber, tetap diwarnai per sumber,
+   jadi sumber tetap terbedakan di cetakan hitam-putih).
+ - Slider baru "Ukuran partikel" (x0,5 sampai x3).
+ - Berlaku di tampilan 3D/2D atas/samping dan di cadangan 2D; ikut tersimpan di pengaturan tampilan dan ikut ke ekspor PNG.
+ - Bentuk berarah (jejak, panah, tetesan, belah ketupat) mengikuti arah aliran sungai di layar.
+ - Partikel aliran air (garis putih) tidak diubah.
+
+RiverLoad PWA (6 Desember 2026) — Tooltip sungai di model 3D menampilkan CR campuran
+
+Simulasi Neraca Massa > Langkah 3 > arahkan kursor/ketuk sungai:
+ - Angka utama kini "CR campuran (rata-rata penampang)" di km tersebut, lengkap dengan % baku mutu.
+ - Di bawahnya: konsentrasi di titik yang ditunjuk (diberi catatan "belum tercampur merata" bila masih di zona campur
+   sumber), nilai maksimum/minimum di penampang, kecepatan, kedalaman, dan waktu tempuh.
+ - Titik di tepi air (kedalaman ~0) diberi tanda "(tepi air)".
+ - Sebelumnya tooltip hanya menampilkan konsentrasi titik (rata-rata + kelebihan plume), sehingga di dekat outlet
+   bisa jauh berbeda dari CR hasil neraca massa.
+
+RiverLoad PWA (6 Desember 2026) — Profil memanjang ikut berubah saat jarak sumber diubah
+
+Simulasi Neraca Massa > Langkah 2 (Lokasi sumber) dengan geometri SandGIS aktif:
+ - Mengubah "Jarak dari hulu" (ketik di tabel atau seret titik di skema) kini langsung menggambar ulang
+   kartu "Hidraulika penampang sungai": garis dan nomor sumber di Profil memanjang, debit kumulatif (Q)
+   per segmen, serta lebar, kedalaman, dan kecepatan tiap segmen (debit bertambah di hilir tiap sumber).
+ - Sebelumnya kartu ini hanya diperbarui saat membuka langkah 2, jadi garis sumber tertinggal di posisi lama.
+ - Saat menyeret, penggambaran digabung per frame agar tetap ringan.
+
+RiverLoad PWA (6 Desember 2026) — Format angka Indonesia di tabel sumber air limbah
+
+Simulasi Neraca Massa > Langkah 1 > Sumber air limbah (Debit dan Konsentrasi):
+ - Titik (.) = pemisah ribuan, koma (,) = pemisah desimal. Mengetik 284.074 berarti 284074;
+   mengetik 4,8000384 berarti 4,8000384. Sebelumnya kolom ini memakai kolom angka bawaan peramban,
+   sehingga "284.074" terbaca 284,074 (salah 1000x).
+ - Setelah selesai mengetik, angka dirapikan otomatis (284074 -> 284.074). Karakter selain angka, titik, koma ditolak.
+ - Aturan sama dengan pNum() di menu lain, jadi konsisten.
+
+RiverLoad PWA (6 Desember 2026) — Klik sumber di model 3D menampilkan CR sesudah pencampuran
+
+Simulasi Neraca Massa > Langkah 3 > tampilan model:
+ - Klik/ketuk label sumber (mis. "1. SP-1") atau titik outlet-nya di peta, lalu muncul kartu berisi:
+   C sungai sebelum sumber (+ debit), C dan debit sumber, CR sesudah pencampuran (rata-rata penampang,
+   % baku mutu dan status memenuhi/melampaui), debit sesudah, beban sungai sesudah, dan panjang zona campur.
+ - Kartu bertahan sampai klik di luar sumber atau peta diputar/digeser. Kursor berubah jadi tangan di atas label.
+ - Nilai sama dengan kolom "C sungai sesudah" pada tabel hasil (mode konservatif, peluruhan, maupun kinetika).
+
+RiverLoad PWA (6 Desember 2026) — Satuan sumber air limbah bisa diubah
+
+Simulasi Neraca Massa > Langkah 1 > tabel "Sumber air limbah":
+ - Tiap sumber kini punya pilihan satuan Debit: L/s, L/menit, L/jam, m³/s, m³/jam, m³/hari.
+ - Tiap sumber punya pilihan satuan Konsentrasi: g/L, mg/L, µg/L, ng/L (parameter MPN/100 mL tetap satuan aslinya).
+ - Mengganti satuan mengonversi angka yang tampil; nilai internal tetap L/s dan satuan parameter,
+   sehingga model, beban (kg/jam), peta, dan ekspor tidak berubah.
+ - Mengganti parameter mengembalikan satuan konsentrasi tiap sumber ke satuan parameter.
+
+RiverLoad PWA v3.8 (6 Desember 2026)
+
+v3.8 — Ekspor Excel, sheet "CR Hilir & UBM - Kemarau/Hujan" ditata ulang:
+ - Template warna disamakan untuk Kemarau dan Hujan (hijau/teal konsisten) — sebelumnya Kemarau
+   berwarna amber/kuning dan Hujan berwarna biru.
+ - Tabel "Data Sumber Air Limbah" dipindahkan dari posisi di kanan tabel CR (membuat sheet melebar
+   dan tidak rapi) ke ATAS, sejajar lebar kolom tabel CR. Tabel "CR Hilir & Usulan Baku Mutu Air
+   Limbah" kini di BAWAHNYA, berbagi kolom A yang sama.
+ - Rumus Excel (ΣQ Limbah, CR Hilir, C_maks, Alokasi beban) disesuaikan ke posisi baris/kolom baru
+   tabel sumber yang kini di atas, bukan lagi di offset kanan.
+ - Sheet "BPM-BPA Kemarau/Hujan": warna juga disamakan (hijau/teal), sebelumnya Kemarau amber dan
+   Hujan biru.
+ - Sheet "Ringkasan": kartu Q, kompatibilitas, dan tabel "Parameter yang Melebihi BPM" — kolom
+   Kemarau dan Hujan kini satu warna (sebelumnya amber vs biru sebagai pembeda kolom).
+
+RiverLoad PWA v3.7 (5 Desember 2026)
+
+v3.7 — Mesin kinetika 1D gaya QUAL2Kw (alur 3 langkah tetap sama):
+ - Langkah 2 > Jenis zat: pilihan baru "Kinetika lengkap (gaya QUAL2Kw)" (bawaan untuk BOD, COD,
+   DO, NH3, NO2, NO3, Total N, Total P, TSS, coliform). Parameter lain tetap konservatif/peluruhan.
+ - Dihitung bersama: suhu, DO (reaerasi O'Connor-Dobbins/Churchill/Owens-Gibbs otomatis, DO jenuh
+   APHA + elevasi), CBOD cepat & lambat, SOD, N organik -> NH4 -> NO2 -> NO3 (nitrifikasi,
+   denitrifikasi), P organik -> P anorganik, pengendapan, kematian coliform. Koreksi theta^(T-20).
+   Hidraulika tiap titik dari geometri SandGIS (Manning) atau lebar & kedalaman rata-rata.
+ - Langkah 1: kartu "Kualitas air lengkap untuk kinetika" — pilih jenis tiap sumber (IPAL domestik,
+   domestik tanpa olahan, industri, pertanian/peternakan, anak sungai), nilai khas terisi otomatis,
+   bisa diubah; hulu bisa diisi dari proyek aktif.
+ - Langkah 2: "Parameter kinetika (lanjutan)" tersembunyi, nilai bawaan setara QUAL2Kw, bisa dikalibrasi.
+ - Langkah 3: grafik "Profil kinetika" semua konstituen (+ DO jenuh, BM), unduh PNG/CSV.
+ - Validasi: Streeter-Phelps analitik (selisih < 1e-9 mg/L), neraca massa sumber (tepat);
+   lihat validasi-kinetika-v3.7.md.
+ - Perbaikan: DO dinilai sebagai batas MINIMUM di Beban Pencemar dan Usulan Baku Mutu
+   (termasuk rumus status di ekspor Excel).
+
+RiverLoad PWA v3.6 (5 Desember 2026)
+
+v3.6 — Unduhan, opsi tampilan sungai, tampilan potongan (Simulasi neraca massa):
+ - Tombol unduh di bilah model: gambar tampilan (PNG, dengan judul & keterangan), data nilai
+   tampilan (CSV: km, posisi lateral, jarak dari tepi kiri, nilai variabel peta warna), dan semua
+   grafik di bawah model (PNG).
+ - Tiap grafik (profil memanjang, penampang melintang, dan grafik hidraulika di langkah 2) punya
+   tombol PNG dan CSV. CSV memakai pemisah titik koma dan UTF-8 (langsung terbuka di Excel).
+ - Opsi "Tampilan tebing dan medan": realistis (bayangan), warna elevasi dan kontur, tekstur
+   citra (vegetasi), kerangka (wireframe), alur dan tebing dekat saja, air saja.
+ - Tampilan "Potongan" (tombol di samping 2D atas/3D/Samping): tampak atas alur diluruskan
+   (lebar sebanding lebar nyata), potongan memanjang (warna rata-rata penampang, tepi kiri, as,
+   tepi kanan, atau maksimum) dan potongan melintang di km yang dipilih (geser slider atau klik
+   tampak atas/memanjang). Warna mengikuti peta warna & palet yang dipilih. Model rata-rata
+   kedalaman, jadi nilai seragam dari muka air ke dasar.
+ - Perhitungan model tidak berubah.
+
+RiverLoad PWA v3.5 (5 Desember 2026)
+
+v3.5 — Skala tinggi medan 3D untuk geometri SandGIS:
+ - Tinggi medan kini sebanding dengan skala datar. Skala vertikal otomatis dipilih dari relief
+   koridor (persentil 90 tinggi tebing di atas muka air) sehingga tebing tidak lagi menjadi
+   jurang/tebing curam bergerigi. Angka "Skala vertikal" di panel = pembesaran tinggi medan
+   terhadap skala datar sepanjang sungai (posisi tengah slider = otomatis).
+ - Koridor medan lebih sempit: 2,5 x lebar sungai di tiap sisi (min 25 m, maks sebatas data DEM).
+ - Penampang DEM dirata-rata ke samping dan dihaluskan antarsegmen; tebing tinggi dibatasi lunak.
+ - Lebar sungai yang digambar dibatasi lebih kecil (maks 0,42 satuan dunia, sebelumnya 0,6).
+ - Kedalaman alur di 3D tetap seperti v3.4 agar air terlihat. Perhitungan model tidak berubah.
+ - Tanpa geometri SandGIS tampilan 3D sama dengan v3.4.
+
+RiverLoad PWA v3.4 (5 Desember 2026)
+
+v3.4 — Geometri sungai nyata dari SandGIS (Simulasi neraca massa):
+ - Langkah 1: kartu "Geometri sungai dari SandGIS". Impor file .riverseg (dibuat di SandGIS v6.1,
+   Segmentasi Sungai, Simpan file .riverseg) lewat tombol atau seret-lepas. Tampil denah alur,
+   ringkasan (panjang, segmen, penampang DEM, elevasi, kemiringan) dan daftar titik outfall.
+   Titik yang dicentang menjadi lokasi sumber (jarak dari hulu & tepi kiri/kanan otomatis);
+   debit dan konsentrasi tetap diisi di tabel sumber. Geometri bisa dimatikan atau dilepas.
+ - Panjang hulu–hilir mengikuti file (kolom di langkah 2 dikunci).
+ - Langkah 2: kartu "Hidraulika penampang sungai". Untuk tiap segmen, kedalaman muka air dicari
+   dari debit lokal (debit hulu + sumber di hulunya) dengan Manning pada bentuk penampang DEM:
+   lebar muka air B, kedalaman rata-rata h, kedalaman maks, luas A, kecepatan u. Atur n Manning
+   dan "kedalaman tersembunyi" (dasar di bawah muka air saat DEM direkam, parabola selebar alur).
+   Profil memanjang dasar & muka air, penampang segmen terpilih, tabel semua segmen.
+   Kemiringan DEM <= 0 diganti kemiringan rata-rata (ditandai di tabel).
+ - Model: neraca massa rata-rata penampang tetap sama. Yang memakai geometri lokal: kecepatan
+   (waktu tempuh, peluruhan), lebar & kedalaman untuk dispersi lateral (E_y = a.h.u*, sigma^2 dari
+   integral E_y dt sepanjang alur), panjang zona campur tiap sumber, lebar di grafik penampang.
+ - 3D: alur nyata dari SandGIS (diputar agar hulu di kiri, panah utara mengikuti), lebar berubah
+   per segmen, dasar sungai dari penampang DEM, tebing/dataran dari elevasi DEM di samping alur.
+   Lebar digambar dilebih-lebihkan (faktor tampil di bilah bawah) agar terbaca; muka air digambar
+   datar, kemiringan ada di profil langkah 2. Tampilan 2D cadangan juga memakai denah nyata.
+ - Tanpa file geometri, semua angka sama persis dengan v3.3 (diuji: konsentrasi, debit,
+   zona campur, tabel hasil). BPM/UBM tidak diubah.
+ Catatan: DEM tidak merekam dasar sungai di bawah air; kedalaman/kecepatan adalah estimasi Manning.
+ Untuk kajian resmi, kalibrasi dengan pengukuran penampang dan debit di lapangan.
+
+v3.3 — Animasi model (Simulasi neraca massa, langkah 3) dibuat ulang:
+ - Tampilan 3D WebGL: permukaan air berbayang (pantulan, riak), dasar sungai lebih dalam
+   di tikungan luar, tebing, dataran, potongan ujung domain; bisa diputar, digeser
+   (Shift/klik kanan), di-zoom (gulir/cubit), sudut 2D atas / 3D / samping, putar otomatis,
+   layar penuh.
+ - Peta warna di air: konsentrasi, C/baku mutu, kecepatan aliran, kedalaman, waktu tempuh.
+   Palet spektrum / realistis (kekeruhan) / biru; skala warna akar atau linier.
+ - Garis arus permukaan bergerak, partikel zat dari tiap sumber dan partikel aliran,
+   garis kontur, batas C = BM, zona campur, label sumber dan km.
+ - Mode waktu: tunak, atau lepas dari t = 0 (plume bergerak dari outlet ke hilir).
+ - Skenario cepat: musim (debit & C hulu dari proyek), konservatif/peluruhan, k, alfa.
+ - Probe: ketuk/arahkan kursor di air untuk konsentrasi, %BM, kecepatan, kedalaman,
+   waktu tempuh.
+ - Grafik: bila BM jauh di atas data, garis BM tidak lagi memipihkan kurva.
+ - Perangkat tanpa WebGL otomatis memakai peta 2D lama.
+Catatan: lebar dan kedalaman sungai di 3D dilebih-lebihkan agar terbaca; profil kecepatan
+dan kedalaman melintang adalah ilustrasi (thalweg di tikungan luar), bukan hasil ukur.
+Angka neraca massa dan BPM/UBM tidak berubah.
+
+v3.2 — Simulasi neraca massa (menu Analisis) jadi 3 langkah:
+ 1. Data input: parameter, kelas, debit & konsentrasi hulu, lebar & kedalaman sungai,
+    sumber air limbah sebanyak apa pun (nama, debit L/s, konsentrasi). Tombol
+    "Isi dari proyek aktif" mengambil dari Beban Pencemar dan Usulan Baku Mutu.
+ 2. Lokasi: jarak hulu ke hilir, jarak tiap sumber dari hulu (ketik atau seret di skema),
+    tepi masuk kiri/kanan, jarak ke hilir dihitung otomatis.
+ 3. Model: peta 2D sebaran plume per sumber (zona campur, kontur C = BM, partikel zat
+    beranimasi), profil memanjang (rata-rata dan maksimum penampang), penampang
+    melintang di titik yang dipilih, tabel hasil per sumber termasuk C maks diizinkan.
+Model: neraca massa rata-rata penampang + plume tepi (E_y = α·h·u*, metode bayangan),
+panjang zona campur L ≈ 0,4·u·B²/E_y (Fischer 1979). Hasil indikatif, bukan pengganti
+pemodelan kualitas air terkalibrasi. Angka resmi tetap dari menu Beban Pencemar & UBM.
+
+v3.1 — Beranda berisi pengetahuan umum; simulasi dipindah ke menu Analisis.
+v3.0 — lapisan stabilitas (cadangan IndexedDB, diagnostik, mode offline), UI baru tanpa emoji,
+navigasi bawah di HP/tablet, perbaikan pH "6-9".
+Belum diubah: status DO (baku mutu minimum) di tabel BPM masih dinilai seperti batas maksimum.
+
+v3.8 (05-12-2026) — Excel laporan
+- Laporan > Export Excel kini memuat hasil Simulasi sungai: Simulasi - Masukan, Simulasi - Segmen,
+  Simulasi - Kinetika (bila mode kinetika lengkap), Simulasi - Grafik (grafik Excel asli) dan Simulasi - Profil.
+- Sheet Sampul (ringkasan + daftar sheet). Semua sheet lama ditata ulang: Arial, A4, tanpa gridline,
+  judul & tabel seragam, tanpa emoji, judul tabel diulang saat dicetak. Rumus asli tetap.
+- Penulis XLSX OpenXML langsung (JSZip), sama seperti Hydrosan. Excel tetap bisa dibuat hanya dari Simulasi.

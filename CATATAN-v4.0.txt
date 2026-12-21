@@ -1,0 +1,37 @@
+RiverLoad v4.0: redesain tampilan
+=================================
+
+Perhitungan, data, format file proyek (.riverload) dan fitur tidak diubah. Yang berubah adalah
+tampilan, keterbacaan, aksesibilitas, dan cara aplikasi dimuat.
+
+Tampilan
+- Arah desain tertulis di DESIGN.md (motif "alur": garis sungai bergelombang di bawah judul halaman,
+  penghubung langkah, kontur tipis di panel rumus Beranda).
+- Huruf: Bricolage Grotesque untuk judul, IBM Plex Sans untuk isi. Keduanya dibundel di folder fonts/
+  (lisensi di folder yang sama). Inter tetap ada sebagai cadangan untuk simbol yang tidak ada di Plex.
+- Palet baru untuk mode terang dan gelap. Seluruh teks lolos kontras WCAG AA (4,5:1).
+- Stepper yang sama untuk Beban pencemar, Usulan baku mutu, dan Simulasi.
+- Beranda disusun ulang: judul besar, panel rumus, kartu konsep dengan bobot berbeda, alur kerja,
+  daftar modul.
+- Emoji di antarmuka diganti ikon garis aplikasi sendiri (langsung di kode sumber, bukan lewat
+  penambal saat jalan). Judul dan label ditulis dengan huruf biasa, bukan huruf kapital semua.
+- Gradien ungu pada tombol "Kirim sebagai Air Limbah" dihapus.
+
+Penggunaan
+- Target sentuh minimal 44 px pada layar sentuh.
+- Semua kontrol bisa dioperasikan dengan keyboard, dengan cincin fokus yang terlihat.
+- Tombol ikon di bilah atas punya nama; kolom isian tabel Simulasi punya label; tabel punya
+  scope pada th; judul halaman memakai h1.
+- alert() dan confirm() diganti pemberitahuan dan dialog dalam aplikasi (Escape menutup, fokus kembali).
+- Simulasi menampilkan catatan bahwa nilai awal hanyalah contoh.
+- Laporan yang kosong punya tombol menuju langkah pertama.
+- Tabel Database BM di HP: kolom Parameter menempel, kolom No disembunyikan.
+
+Pemuatan
+- Pustaka CDN tidak lagi menahan tampilan pertama; dimuat berurutan di latar belakang.
+- Logo punya width dan height.
+- Gaya digabung menjadi satu blok; aturan CSS yang tidak dipakai dibuang.
+
+Teknis
+- Service worker v4.0: font baru masuk daftar cache.
+- Tanda "kosong" pada sel angka sekarang memakai tanda hubung en (–), bukan tanda hubung em.

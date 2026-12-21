@@ -1,12 +1,12 @@
 {
-  "name": "RiverLoad — Analisis Beban Pencemaran Sungai",
+  "name": "RiverLoad: Analisis Beban Pencemaran Sungai",
   "short_name": "RiverLoad",
   "description": "Analisis beban pencemaran sungai sesuai PP 22/2021 Lampiran VI",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f4f6",
-  "theme_color": "#ffffff",
+  "background_color": "#f3f5f1",
+  "theme_color": "#f3f5f1",
   "lang": "id",
   "icons": [
     {

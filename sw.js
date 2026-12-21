@@ -1,13 +1,13 @@
-/* RiverLoad service worker — v3.4
+/* RiverLoad service worker, v4.0
    - shell aplikasi: network-first (versi baru langsung terpakai), fallback cache saat offline
    - pustaka CDN (Chart.js, Leaflet, XLSX, pdf.js, Three.js, dst.): cache-first, dipra-muat
      saat instalasi supaya semua fitur tetap jalan tanpa internet
    - font lokal & ikon: stale-while-revalidate */
-const VERSION = 'riverload-v3.8-20261206i';
+const VERSION = 'riverload-v4.0-20261220a';
 const SHELL_CACHE = VERSION + '-shell';
 const LIB_CACHE = 'riverload-lib-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
-  './fonts/inter.css', './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
+  './fonts/fonts.css', './fonts/inter.css', './fonts/ibm-plex-sans-latin-400-normal.woff2', './fonts/ibm-plex-sans-latin-500-normal.woff2', './fonts/ibm-plex-sans-latin-600-normal.woff2', './fonts/ibm-plex-sans-latin-700-normal.woff2', './fonts/ibm-plex-sans-latin-ext-400-normal.woff2', './fonts/ibm-plex-sans-latin-ext-600-normal.woff2', './fonts/bricolage-grotesque-latin-wght-normal.woff2', './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2', './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon-48.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',

@@ -1,31 +1,19 @@
-/* RiverLoad service worker, v4.0
+/* RiverLoad service worker, v5.1
    - shell aplikasi: network-first (versi baru langsung terpakai), fallback cache saat offline
    - pustaka CDN (Chart.js, Leaflet, XLSX, pdf.js, Three.js, dst.): cache-first, dipra-muat
      saat instalasi supaya semua fitur tetap jalan tanpa internet
    - font lokal & ikon: stale-while-revalidate */
-const VERSION = 'riverload-v4.0-20261220a';
+const VERSION = 'riverload-v5.1-20261222b';
 const SHELL_CACHE = VERSION + '-shell';
 const LIB_CACHE = 'riverload-lib-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
-  './fonts/fonts.css', './fonts/inter.css', './fonts/ibm-plex-sans-latin-400-normal.woff2', './fonts/ibm-plex-sans-latin-500-normal.woff2', './fonts/ibm-plex-sans-latin-600-normal.woff2', './fonts/ibm-plex-sans-latin-700-normal.woff2', './fonts/ibm-plex-sans-latin-ext-400-normal.woff2', './fonts/ibm-plex-sans-latin-ext-600-normal.woff2', './fonts/bricolage-grotesque-latin-wght-normal.woff2', './fonts/bricolage-grotesque-latin-ext-wght-normal.woff2', './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
+  './fonts/inter.css', './fonts/inter-latin-wght-normal.woff2', './fonts/inter-latin-ext-wght-normal.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon-48.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js',
   'https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
-  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
-  'https://cdn.jsdelivr.net/npm/topojson-client@3',
-  'https://cdn.jsdelivr.net/npm/shpjs@4/dist/shp.js',
-  'https://cdn.jsdelivr.net/npm/dxf-parser@1.1.2/dist/dxf-parser.min.js',
-  'https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',
-  'https://cdn.jsdelivr.net/npm/georaster@1.6.0/dist/georaster.browser.bundle.min.js',
-  'https://cdn.jsdelivr.net/npm/georaster-layer-for-leaflet@3.10.0/dist/georaster-layer-for-leaflet.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-  'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
 ];
 const LIB_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 
@@ -52,6 +40,7 @@ self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(k => k !== SHELL_CACHE && k !== LIB_CACHE).map(k => caches.delete(k)));
+    const lc = await caches.open(LIB_CACHE); await Promise.all((await lc.keys()).filter(r => !LIBS.includes(r.url)).map(r => lc.delete(r)));
     await self.clients.claim();
   })());
 });

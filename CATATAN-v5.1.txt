@@ -1,0 +1,7 @@
+RiverLoad v5.1 (22 Desember 2026)
+- Simulasi: medan digambar sebagai bidang ketinggian, jadi tikungan sungai tidak lagi saling menimpa.
+- Lima gaya gambar: Peta konsentrasi, Alami, Teknis, Maket, Malam. Semua opsi tetap bisa diatur sendiri.
+- Air: riak mengikuti arah dan kecepatan arus, pantulan cahaya, tepi dangkal, garis arus. Zat: awan halus yang menyebar.
+- Zoom menuju kursor, label sumber menghindari sungai, seluruh medan pas di layar.
+- Medan di luar penampang DEM hanya perkiraan dan digambar lebih pudar. Pepohonan hanya ilustrasi.
+- Angka model tidak berubah.

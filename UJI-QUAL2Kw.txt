@@ -1,0 +1,54 @@
+UJI MESIN QUAL2Kw DI RIVERLOAD v5.2 (25 Desember 2026)
+
+Pembanding bagian 1 sampai 3: angka keluaran yang tersimpan di workbook QUAL2Kw 5.1 (paket v51b52a07).
+Pembanding bagian v6.6 di bawah: program aslinya, qual2kw5.exe.
+
+1. Boulder Creek (qual2kw51b52a07.xls, BC_1987-08-21.q2k)
+   179.947 angka di 10 lembar keluaran, semua ruas, rata-rata dan harian. Selisih relatif terbesar 0,009%.
+   Hidraulika 0,00002%; suhu 0,0003%; kualitas air 0,00007%; fluks harian 0,009%.
+2. Sungai Wenatchee, kasus 1 dan 2 (xqual2kw51b52a07.xls)
+   75.112 angka per kasus. Rata-rata harian cocok sampai 0,0004%, fluks sedimen 0,0013%. Selisih terbesar 0,12%, pada tabel harian yang angkanya disimpan sampai 4 desimal.
+3. Sungai Wenatchee, kasus 3 dan 4
+   Hidraulika, suhu, dan sumber cocok. Kualitas air TIDAK cocok (alga dasar berbeda sampai sekitar 40%, amonia 9%).
+   Workbook itu hanya menyimpan satu lembar laju untuk empat kasus, dan keluaran kasus 3 dan 4 tidak punya sebagian kolom alga.
+   Dugaan: keluarannya dibuat dengan laju atau versi lain. Ini belum terbukti.
+
+Belum diuji terhadap QUAL2Kw
+- Opsi yang tidak dipakai contoh di atas: metode selain Euler, radiasi terukur, beberapa rumus reaerasi, gelombang panjang, dan angin, alga orde satu.
+- Bendung mengikuti rumus di kode QUAL2Kw 5.1, bukan rumus di manualnya. Keduanya berbeda.
+Belum ada di RiverLoad
+- Zona hiporeik (Level 1 dan Level 2). Berkas yang memakainya ditolak dengan pesan.
+- Kalibrasi otomatis (algoritme genetika).
+
+Cara memeriksa sendiri
+1. Buka Simulasi neraca massa, langkah 4, tekan Buka .q2k, pilih BC_1987-08-21.q2k dari folder QUAL2Kw.
+2. Tekan Excel, lalu bandingkan dengan lembar bernama sama di qual2kw51b52a07.xls.
+3. Untuk sungai Anda: tekan Simpan .q2k, buka di QUAL2Kw 5.1, jalankan, lalu bandingkan.
+
+Kalimat yang didukung uji ini
+"Simulasi memakai implementasi ulang algoritme QUAL2Kw 5.1 (Pelletier dan Chapra, 2008) di RiverLoad, diuji terhadap contoh Boulder Creek dan dua kasus Sungai Wenatchee dengan selisih setingkat pembulatan."
+Jangan menulis bahwa RiverLoad adalah QUAL2Kw resmi, disetujui Washington State Department of Ecology, atau sudah terkalibrasi.
+
+Tambahan v5.3
+- Boulder Creek: 252.316 angka di semua lembar keluaran (termasuk Diel Hyporheic), 0 kolom menyimpang.
+- Berkas dipakai sebagai data simulasi lalu dihitung: selisih 0 terhadap hitungan langsung (Boulder, Wenatchee 1, satu berkas dari RiverLoad).
+- Keluaran .q2k buatan RiverLoad belum dibandingkan angka per angka dengan hasil Run VBA.
+
+Tambahan v6.6: diuji langsung terhadap qual2kw5.exe
+Program asli dijalankan dengan berkas .q2k yang sama, lalu semua kolom keluaran harian dibandingkan: hidraulika, sumber,
+suhu, kualitas air rata-rata, terendah, tertinggi, dan fluks sedimen. Ada 66 kasus, sekitar 11.000 angka per kasus.
+1. Boulder Creek dan Wenatchee kasus 1 sampai 4: cocok, selisih relatif terbesar 0,001%.
+   Wenatchee kasus 3 dan 4 dulu tercatat tidak cocok. Ternyata angka di workbook itu yang berbeda dari hasil program aslinya
+   untuk berkas ini, bukan mesin RiverLoad.
+2. Satu pilihan rumus diganti tiap kali dari contoh Boulder Creek: Euler dan Runge-Kutta, 8 rumus reaerasi, 2 rumus angin,
+   3 model radiasi matahari, 8 rumus gelombang panjang, 3 rumus penguapan, model cahaya, model hambatan oksigen, alga orde nol
+   dan orde satu, fitoplankton, sedimen, COD, SOD, bendung, terjunan, batas hilir, saluran trapesium, pengambilan air,
+   sumber tersebar, dan sumber dengan pola harian. Konsentrasi cocok sampai 0,01% atau lebih baik, kecuali yang disebut di bawah.
+3. Kasus-kasus ini tidak mencakup semua gabungan pilihan. Zona hiporeik dan kalibrasi otomatis tetap tidak ada.
+Yang masih berbeda
+- Pertumbuhan bersih alga dasar: sampai 0,1%, karena angkanya adalah selisih kecil dari dua angka besar.
+- Penyelesai pH Bisection dan Newton-Raphson di program asli berhenti lebih awal, sehingga amonia tak terionisasi berbeda sampai 0,25%.
+  RiverLoad menghitung sampai tuntas, setara pilihan Brent. Berkas .q2k buatan RiverLoad memakai Brent.
+- Sungai yang hampir habis diambil airnya (tersisa 7% dari debit sebelumnya): fluks nitrat sedimen berbeda sampai 13% dan
+  konsentrasi harian sampai sekitar 2,5%. Pada air sedangkal itu hasilnya sangat peka terhadap pembulatan.
+Kalimat klaim di atas tetap berlaku. Uji ini memperkuatnya, tetapi tidak menjadikan RiverLoad produk resmi Ecology.

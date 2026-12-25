@@ -1,0 +1,14 @@
+RiverLoad v6.5
+
+Langkah 4, 4 skenario beban
+- Cara hitung bisa dipilih: QUAL2Kw atau Neraca massa. Pilihan ini ikut tersimpan di berkas .riverload.
+- Neraca massa: campur sempurna di tiap titik masuk, lalu BOD dan COD C/(1+kt), TSS C/(1+vt/H),
+  DO menuju jenuh dengan reaerasi O'Connor-Dobbins, dan pH dari pengenceran ion H+ tanpa alkalinitas.
+  Lajunya diisi di "Laju neraca massa". Hasil cara ini bukan keluaran QUAL2Kw.
+- Tampilan baru: Semua parameter (grafik gabungan dan diagram batang di hilir), Peta sebaran, serta Outfall dan ZID.
+- Grafik memuat garis outfall, zona pencampuran awal (ZID), dan titik tiap ruas. Warna dan bentuk garis skenario diganti.
+- PNG dan CSV mengikuti tampilan yang dibuka.
+Langkah 2
+- Isian panjang ZID dan koordinat alur sungai untuk peta. Bila geometri SandGIS dipakai, alurnya diambil dari sana.
+Citra satelit di peta diambil dari Esri World Imagery saat tampilan peta dibuka, jadi perlu internet dan bisa dimatikan.
+Mesin QUAL2Kw tidak berubah. Berkas .riverload lama tetap bisa dibuka dan tetap memakai QUAL2Kw.

@@ -1,0 +1,4 @@
+RiverLoad v6.1
+
+- Berkas proyek .riverload sekarang ikut menyimpan isian menu Simulasi neraca massa, per sungai.
+- Skenario 3 dan 4 pada data sendiri ikut memakai usulan pH (pH tidak dikalikan dua).

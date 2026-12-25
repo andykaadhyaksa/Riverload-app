@@ -1,0 +1,11 @@
+RiverLoad v6.4
+
+Musim kemarau dan hujan sekarang dalam satu sungai, dengan satu tombol musim di atas menu Simulasi neraca massa.
+- Berlaku di keempat langkah. Judul kartu, grafik, dan nama berkas unduhan menyebut musimnya.
+- Diisi per musim: debit, lebar, dan kedalaman sungai, mutu hulu, suhu air limbah, tanggal, dan cuaca.
+- Sama di kedua musim: sumber, debit dan mutu air limbah, usulan baku mutu, dan laju reaksi.
+- Langkah 4 memuat tabel "Kemarau dan hujan" untuk keempat skenario.
+- "Isi dari proyek aktif" mengisi kedua musim bila debit keduanya ada di menu Beban Pencemar.
+- Isian yang masih kembar antara dua musim disebutkan di samping tombol musim.
+- Pilihan Musim yang lama di langkah 1 dan langkah 3 dihapus. Yang di langkah 3 hanya mengganti debit, sedangkan mutu hulu dan kedalaman tetap.
+Mesin hitung tidak berubah. Berkas .riverload lama tetap bisa dibuka.

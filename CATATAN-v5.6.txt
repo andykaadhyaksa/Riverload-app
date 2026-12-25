@@ -1,0 +1,6 @@
+RiverLoad v5.6
+
+Langkah 4 (QUAL2Kw): 38 tombol grafik diganti daftar per kelompok di kiri grafik.
+Di layar sempit (900 px ke bawah) menjadi satu pilihan "Grafik".
+Nama grafik tetap sama dengan nama tab di workbook QUAL2Kw.
+Hitungan tidak diubah.

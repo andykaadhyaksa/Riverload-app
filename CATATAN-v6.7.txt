@@ -1,0 +1,20 @@
+RiverLoad v6.7
+
+Mulai dari nol
+- Tombol baru di menu kiri bagian bawah. Di ponsel ada di menu Lainnya.
+- Mengosongkan data sungai, parameter, sumber air limbah, usulan baku mutu, kompensasi, fishbone, dan simulasi
+  (4 skenario, kedua musim, geometri sungai, dan file .q2k yang dipakai).
+- Tidak mengubah file .riverload di komputer, Riwayat proyek, tema, dan pengaturan.
+- Bila proyek tersambung ke file, perubahan terakhir ditulis dulu, lalu simpan otomatis ke file itu dihentikan
+  supaya file tidak tertimpa data kosong.
+- Salinan proyek masuk ke Riwayat cadangan otomatis sebelum dikosongkan. Tombol Batalkan muncul selama 30 detik,
+  dan setelah itu proyek masih bisa dipulihkan dari Riwayat cadangan. Cadangan terakhir dari tombol ini tidak ikut
+  tergeser oleh cadangan otomatis berikutnya.
+- Bila cadangan gagal dibuat, aplikasi bertanya lagi sebelum mengosongkan.
+
+Simulasi yang masih kosong
+- Tidak ada angka contoh. Sumber baru dimulai dari 0, dan langkah berikutnya meminta debit, lebar, kedalaman,
+  dan panjang sungai bila belum diisi.
+- Skema lokasi menampilkan petunjuk bila panjang sungai belum diisi.
+
+Hitungan tidak berubah dari v6.6.

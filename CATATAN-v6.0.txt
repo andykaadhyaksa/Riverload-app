@@ -1,0 +1,6 @@
+RiverLoad v6.0
+
+Langkah 4 menu Simulasi neraca massa: pilihan "4 skenario beban".
+- S1 tanpa sumber, S2 eksisting, S3 usulan BM, S4 2x usulan BM.
+- Usulan BM diambil dari menu Usulan Baku Mutu (nama sumber harus sama).
+- Unduh .q2k per skenario, grafik pembanding, PNG, dan CSV.

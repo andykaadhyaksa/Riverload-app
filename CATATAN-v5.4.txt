@@ -1,0 +1,5 @@
+RiverLoad v5.4 (25 Desember 2026)
+
+- Langkah 4: "Kelompok grafik" diganti tombol bernama sama dengan tab grafik di workbook QUAL2Kw 5.1,
+  dengan urutan yang sama. Satu tombol menampilkan satu grafik.
+- Hyporheic biofilm tidak ada karena pertukaran hiporeik belum dihitung.

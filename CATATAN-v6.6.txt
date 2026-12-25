@@ -1,0 +1,26 @@
+RiverLoad v6.6
+
+Membaca angka di grafik (langkah 4, 4 skenario beban)
+- Arahkan kursor ke grafik, diagram batang, atau alur di peta: angka S1 sampai S4 muncul beserta ruas, jarak,
+  perbandingan terhadap baku mutu, debit, dan waktu tempuh dari hulu. DO dan pH juga menampilkan rentang hariannya.
+- Di Semua parameter dan Peta sebaran, garis baca bergerak bersamaan di semua grafik.
+- Klik untuk menahan kotak angka, Esc untuk melepas. Di ponsel, sentuh grafiknya.
+- Seret ke samping untuk memperbesar sebagian sungai, atau pakai tombol Perbesar dan Perkecil.
+- Nama skenario di legenda bisa ditekan untuk menyembunyikan garisnya. Tombol Skala ikut data memperjelas perubahan kecil.
+- Papan ketik: panah kiri dan kanan berpindah ruas, panah atas dan bawah berganti grafik, + dan - mengubah perbesaran.
+
+Hitungan
+- Dikerjakan di latar belakang, jadi halaman tidak membeku. Bila peramban menolaknya, hitungan pindah ke halaman biasa.
+- Kartu Pemeriksaan hitungan: langkah waktu, hasil sudah tetap atau belum, neraca air, dan neraca massa tiap skenario.
+- Bila Lama simulasi dikosongkan, harinya ditambah otomatis sampai hasil tidak berubah lagi.
+- Titik hasil QUAL2Kw kini digambar di tengah ruas, sama dengan kolom x(km) di lembar WQ Output. Sebelumnya di ujung hilir ruas.
+- Harian per ruas bisa dibuka untuk semua ruas. Sebelumnya pada model besar hanya ruas terakhir yang berisi.
+- Lebar saluran trapesium di Hydraulics Summary memakai lebar dasar, sama dengan QUAL2Kw.
+- Mesin diuji langsung terhadap qual2kw5.exe. Rinciannya di UJI-QUAL2Kw.txt.
+
+Perbaikan
+- Setelah halaman dimuat ulang dalam keadaan 4 skenario terbuka, menu Simulasi rusak dan berkas proyek yang dibuka
+  tidak mengisi simulasi. Ini terjadi di v6.5.
+- Debit di hilir pada kotak keterangan peta tertulis 0 saat memakai QUAL2Kw.
+- Galat mode luring tidak lagi tercatat saat aplikasi dibuka dari berkas di komputer.
+- Pesan muncul bila aplikasi dibuka langsung dari dalam berkas zip.

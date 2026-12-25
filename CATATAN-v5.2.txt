@@ -1,0 +1,7 @@
+RiverLoad v5.2 (25 Desember 2026)
+- Simulasi neraca massa punya mesin baru: QUAL2Kw 5.1 (hitungan penuh). Mesin ini menghitung neraca panas, DO, CBOD, nitrogen, fosfor, alga, pH, dan fluks sedimen per ruas sepanjang hari.
+- Langkah 4 baru: tabel dan grafik dengan susunan kolom, judul sumbu, dan warna seperti workbook QUAL2Kw. Bisa diunduh sebagai Excel, CSV, dan PNG.
+- Berkas .q2k dari QUAL2Kw bisa dibuka di sini. Simulasi di sini bisa disimpan sebagai .q2k.
+- Simulasi lama yang memakai "Kinetika lengkap (gaya QUAL2Kw)" otomatis pindah ke QUAL2Kw 5.1, jadi angkanya berubah. Mesin lama tetap ada dengan nama "Kinetika ringkas" dan hasilnya tidak berubah.
+- Nitrit tidak punya hitungan sendiri di QUAL2Kw (digabung dengan nitrat). Untuk parameter nitrit, langkah 3 memakai neraca massa konservatif.
+- Hasil uji terhadap keluaran QUAL2Kw ada di UJI-QUAL2Kw.txt.

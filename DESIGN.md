@@ -8,3 +8,42 @@ Read: ruang kerja hitung untuk konsultan dan staf lingkungan. Dial: ENERGY 2 / R
 - Radius: 12 panel, 8 isian dan tombol. Bayangan hanya untuk menu, dialog, dan pesan.
 - Gerak: hanya transisi hover dan model sungai (ada tombol Jeda).
 - Lapisan: gaya v4.0 di @layer old, gaya v5 di #rl5-css tanpa layer.
+
+## v5.2, keluaran QUAL2Kw
+- Grafik langkah 4 meniru workbook QUAL2Kw 5.1 (latar biru muda, bidang hijau muda, legenda kuning, rata-rata hitam, min dan maks merah putus) atas permintaan pemilik, supaya bisa dibandingkan berdampingan. Warnanya sama di tema terang dan gelap.
+- Teks sumbu dan nama kolom tetap bahasa Inggris seperti sumbernya; kontrol di sekitarnya bahasa Indonesia.
+- Grafik dikelompokkan per proses, bukan satu lembar per grafik, supaya variabel yang terkait terlihat bersama.
+
+## v5.3: grafik QUAL2Kw
+Grafik langkah 4 meniru workbook QUAL2Kw 5.1 atas permintaan pemilik (warna latar, huruf Arial Narrow, judul miring, legenda kuning).
+Blok info berkas dasar memakai warna tint aksen yang sudah ada.
+
+## v6.3: input 4 skenario
+Read: tabel kerja untuk konsultan yang menyalin angka dari laporan. Dial tetap ENERGY 2 / RHYTHM 2 / MOTION 1.
+- Satu skenario tampil pada satu waktu, seperti tabel efluen per skenario di laporan, supaya jelas angka mana masuk ke mana.
+- Contoh garis di tombol skenario sama dengan garis di grafik langkah 4, jadi input dan hasil mudah dihubungkan.
+- Hanya sel yang bisa diisi yang berbentuk kotak. Angka otomatis tampil sebagai teks biasa.
+- Nutrien dan pelengkap dilipat karena jarang diubah.
+
+## v6.4: musim
+- Tombol musim ada di atas semua langkah karena mengubah isian dan hasil di semuanya.
+- Warna kemarau dan hujan sama dengan debit di kop sungai. Nama musim selalu ditulis, jadi tidak bergantung pada warna.
+
+## v6.5: hasil 4 skenario
+- Susunan grafik mengikuti laporan pemodelan pemilik, supaya keduanya bisa dibandingkan berdampingan.
+- Warna skenario juga mengikuti laporan itu. Bentuk garis tetap berbeda, jadi skenario terbaca tanpa warna.
+- Peta: biru sampai kuning memenuhi baku mutu, jingga ke merah melewatinya.
+
+## v6.6, membaca angka di grafik
+- Titik fokus langkah 4 adalah grafiknya. Kotak angka muncul di samping garis baca, bukan di atas garis data yang sedang dibaca.
+- Isi kotak mengikuti urutan keputusan pengguna: di ruas mana, berapa angkanya, lalu melewati baku mutu atau tidak. Debit dan waktu tempuh paling bawah.
+- Merah di kotak hanya untuk angka yang melewati baku mutu, dan selalu disertai tulisan.
+- Contoh garis di kotak sama dengan garis di grafik (warna, tebal, putus-putus), jadi skenario tidak dibedakan dari warna saja.
+- Grafik adalah kontrol geser (role slider): panah berpindah ruas dan pembaca layar menyebut angkanya.
+- Tidak ada animasi. Kotak berpindah seketika karena angkanya yang dicari.
+
+## v6.7, mulai dari nol
+- Letaknya di kaki menu kiri bersama Riwayat proyek, terpisah dari menu kerja, karena jarang dipakai dan berdampak besar.
+- Dialog menyebut apa yang dikosongkan dan apa yang tidak berubah, bukan pertanyaan "Anda yakin?".
+- Merah hanya di tombol Kosongkan semua. Fokus awal di Batal.
+- Pesan lama ditutup saat dialog muncul, karena di ponsel pesan itu menutupi tombol dialog.

@@ -1,0 +1,16 @@
+RiverLoad v6.3
+
+Input 4 skenario sekarang di satu tempat: menu Simulasi neraca massa, langkah 1, kartu "Mutu air tiap skenario".
+- Pilih skenario S1 sampai S4. S2 (eksisting) dan S3 (usulan BM) diisi; S1 dan S4 terhitung sendiri.
+- Sel kosong di S2 memakai nilai khas, sel kosong di S3 memakai angka S2. Angka penggantinya tampil abu-abu.
+- pH, alkalinitas, konduktivitas, klorofil-a, dan log Kd pindah ke kartu ini. Sebelumnya ada di langkah 4.
+- Tombol "Isi dari proyek aktif" mengisi debit, S2, S3, dan logam sekaligus, dan bisa diurungkan.
+- Tombol "Isi kondisi saat ini", "Isi skenario usulan BM", dan "Pakai nilai khas" dihapus. Dua yang terakhir menimpa data eksisting.
+- Bila angka simulasi berbeda dengan menu Beban Pencemar dan Usulan Baku Mutu, jumlah bedanya ditampilkan dengan tombol untuk menyamakan.
+- Satu simulasi di langkah 4 bisa menampilkan keluaran QUAL2Kw lengkap untuk S1, S2, S3, atau S4.
+Perbaikan
+- Angka debit di tabel sumber tidak lagi terpotong.
+- Menghapus sumber tidak lagi menggeser pH ke sumber lain.
+- Di S4, usulan DO tidak lagi dikalikan dua.
+- Pesan "Nilai awal hanya contoh" hilang setelah data proyek dimuat.
+Mesin hitung tidak berubah. Berkas .riverload dari v6.1 dan v6.2 tetap bisa dibuka.

@@ -1,0 +1,11 @@
+RiverLoad v6.2
+
+4 skenario beban sekarang hanya memakai data proyek yang sedang dibuka.
+- Data contoh proyek yang tertanam di v6.0 dan v6.1 dihapus dari aplikasi. Contoh sekarang berupa berkas .riverload terpisah.
+- Logam dan parameter lain di luar QUAL2Kw ikut dihitung di 4 skenario. Angkanya dari menu Usulan Baku Mutu (hulu, C sumber, usulan BM),
+  dihitung dengan neraca massa per ruas memakai debit dan TSS hasil QUAL2Kw. log Kd diisi di "Pengendapan logam"; bila kosong, hanya pencampuran.
+- Tabel "Konsentrasi yang dipakai" menampilkan angka masukan tiap sumber per skenario.
+- Nama berkas unduhan mengikuti nama sungai.
+- Langkah hitung diperkecil otomatis bila belum stabil, sama seperti di Satu simulasi.
+Mesin QUAL2Kw tidak berubah, jadi hasil uji di UJI-QUAL2Kw.txt tetap berlaku.
+Berkas .riverload dari v6.1 tetap bisa dibuka; log Kd di dalamnya masih kosong.

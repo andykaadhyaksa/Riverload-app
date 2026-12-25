@@ -1,0 +1,7 @@
+RiverLoad v5.5 (25 Desember 2026)
+
+Langkah 1, tabel "Kualitas air lengkap untuk kinetika"
+- Tombol "Isi kondisi saat ini": angka sumber diambil dari C Sumber di Usulan Baku Mutu, hulu dari konsentrasi hulu.
+- Tombol "Isi skenario usulan BM": sumber yang ditandai diusulkan memakai nilai Usulan BM (batas, bukan hasil ukur).
+- Tiap angka berlabel asalnya: C sumber, = hulu (cek), usulan BM, hulu proyek, diisi, khas.
+- Nama sumber dicocokkan dengan menu Usulan Baku Mutu, paling banyak 8 sumber.

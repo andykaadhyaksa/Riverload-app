@@ -1,0 +1,24 @@
+RiverLoad v5.3 (25 Desember 2026)
+
+Perbaikan data simulasi ke QUAL2Kw
+- Lintang dan bujur negatif (selatan, barat) sekarang ditulis benar.
+- Langkah hitung pada berkas .q2k tidak lagi mengecil saat dibuka di QUAL2Kw.
+- Luas dasar beralga atau bersedimen 0% ditulis 0,001%, sama dengan yang dilakukan QUAL2Kw.
+- Mengganti parameter tidak lagi memindahkan angka parameter lama ke parameter baru.
+- Jarak pada berkas .q2k dihitung dari hilir (km 0 di hilir), sehingga sumbu grafik QUAL2Kw berjudul
+  "distance upstream (Km)" seperti contoh bawaannya.
+
+Baru
+- Buka .q2k, lalu "Pakai berkas ini sebagai data simulasi". Tanpa diubah, hasilnya sama dengan berkasnya.
+- Daftar beda isian antara data simulasi dan berkas .q2k yang dibuka.
+- Pemberitahuan jumlah angka mutu air yang masih nilai khas.
+
+Grafik mengikuti workbook QUAL2Kw 5.1
+- Judul, judul sumbu, arah sumbu jarak, tanda skala kecil, skala, warna, garis putus, dan nama legenda.
+- Grafik Hyporheic biofilm tidak ditampilkan (pertukaran hiporeik belum dihitung), begitu juga data
+  contoh "BC Diur Data" milik workbook Boulder Creek.
+- Tabel Diel Sediment diganti Diel Hyporheic dengan susunan kolom lembar aslinya.
+
+Cara membandingkan dengan QUAL2Kw
+1. Di RiverLoad, langkah 4, tekan Simpan .q2k.
+2. Di QUAL2Kw, tekan Open File, lalu Run VBA. Open File saja hanya mengisi lembar masukan.

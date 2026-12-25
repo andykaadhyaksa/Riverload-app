@@ -1,9 +1,9 @@
-/* RiverLoad service worker, v5.1
+/* RiverLoad service worker, v6.7
    - shell aplikasi: network-first (versi baru langsung terpakai), fallback cache saat offline
    - pustaka CDN (Chart.js, Leaflet, XLSX, pdf.js, Three.js, dst.): cache-first, dipra-muat
      saat instalasi supaya semua fitur tetap jalan tanpa internet
    - font lokal & ikon: stale-while-revalidate */
-const VERSION = 'riverload-v5.1-20261222b';
+const VERSION = 'riverload-v6.7-20261225';
 const SHELL_CACHE = VERSION + '-shell';
 const LIB_CACHE = 'riverload-lib-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest',

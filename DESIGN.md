@@ -47,3 +47,23 @@ Read: tabel kerja untuk konsultan yang menyalin angka dari laporan. Dial tetap E
 - Dialog menyebut apa yang dikosongkan dan apa yang tidak berubah, bukan pertanyaan "Anda yakin?".
 - Merah hanya di tombol Kosongkan semua. Fokus awal di Batal.
 - Pesan lama ditutup saat dialog muncul, karena di ponsel pesan itu menutupi tombol dialog.
+
+## v6.8, impor hasil uji lewat AI
+Read: alur kerja konsultan yang memindahkan data dari file klien ke hitungan. Dial tetap ENERGY 2 / RHYTHM 2 / MOTION 1.
+- Empat langkah memakai tab langkah yang sama dengan Beban pencemar dan Simulasi, supaya tidak ada pola baru.
+- Satu pertanyaan tampil pada satu waktu, karena jawabannya menentukan pertanyaan berikutnya. Jawaban sebelumnya tetap terlihat dan bisa diubah.
+- Tidak ada pilihan otomatis bila calonnya lebih dari satu. Dugaan AI selalu ditulis sebagai dugaan, beserta alasannya.
+- Titik fokus pratinjau adalah kolom Dipakai. Angka di file diletakkan tepat di sebelahnya supaya mudah dicocokkan.
+- Merah untuk angka yang tidak dipakai sebelum diperiksa atau melewati baku mutu, jingga untuk yang perlu dilihat. Keduanya selalu disertai tulisan.
+- Tombol "Ya, terapkan" berada sesudah tabel, jadi datanya dilewati dulu.
+
+Gerbang antislop v6.8 (mode during, lingkup halaman Impor hasil uji)
+- R-02 lolos: tanda pisah panjang 0 di aplikasi, prompt, dan catatan.
+- R-03 lolos: 375 px, 4 langkah, 2 tema, tanpa luapan. Tabel menjadi baris bertumpuk.
+- R-17, R-36, R-38 lolos: tidak ada data contoh di aplikasi. Contoh di prompt diberi nama "Contoh".
+- R-25 lolos: semua teks di 4 langkah, 2 tema, minimal 4,5:1 (diukur).
+- R-26, R-35 lolos: tiap tombol dijalankan di c23.js, termasuk salin, tempel, baca ulang, terapkan, dan urungkan.
+- R-27 lolos: keadaan kosong, jawaban rusak, terpotong, dan tanpa sampel menyebut sebab dan langkah berikutnya.
+- R-32, R-39 lolos: Tab, Spasi, dan panah berfungsi. Fokus tidak hilang setelah tampilan diperbarui.
+- R-05, R-31 lolos: alasan susunan ditulis di atas.
+- Blok lain tidak tersentuh: tidak ada gradien, kaca, bayangan, lencana, ilustrasi, atau animasi baru.

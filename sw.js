@@ -1,9 +1,9 @@
-/* RiverLoad service worker, v6.7
+/* RiverLoad service worker, v6.8
    - shell aplikasi: network-first (versi baru langsung terpakai), fallback cache saat offline
    - pustaka CDN (Chart.js, Leaflet, XLSX, pdf.js, Three.js, dst.): cache-first, dipra-muat
      saat instalasi supaya semua fitur tetap jalan tanpa internet
    - font lokal & ikon: stale-while-revalidate */
-const VERSION = 'riverload-v6.7-20261225';
+const VERSION = 'riverload-v6.8-20261225';
 const SHELL_CACHE = VERSION + '-shell';
 const LIB_CACHE = 'riverload-lib-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
@@ -11,9 +11,7 @@ const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon-48.png'];
 const LIBS = [
   'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js',
-  'https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+  'https://cdn.jsdelivr.net/npm/xlsx-js-style/dist/xlsx.bundle.js'
 ];
 const LIB_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 

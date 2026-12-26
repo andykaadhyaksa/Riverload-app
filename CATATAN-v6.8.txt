@@ -1,0 +1,27 @@
+RiverLoad v6.8
+
+Impor hasil uji lewat AI (menggantikan pembacaan Excel dan PDF otomatis)
+1. Salin prompt. Aplikasi membuat prompt rinci: cara membaca PDF, hasil pindai, foto, Excel, Word, dan ZIP, aturan
+   membedakan air sungai dan air limbah, aturan angka dan satuan, serta daftar 49 parameter dari database aplikasi.
+   Prompt dan file dikirim sendiri ke AI yang dipilih.
+2. Tempel jawaban. Kalimat di luar data diabaikan. Jawaban yang terpotong tetap dibaca sampai bagian yang utuh, dan
+   aplikasi menyiapkan permintaan lanjutannya. Jawaban panjang bisa ditempel bagian demi bagian.
+3. Pilih data. Aplikasi bertanya: tiap sampel air sungai atau air limbah, data mana untuk musim kemarau dan hujan,
+   data mana untuk air limbah dan masuk ke sumber mana, cara menggabung beberapa sampel, angka untuk hasil di bawah
+   batas deteksi, nama dan kelas sungai, serta nasib nilai yang sudah ada. Pertanyaan yang tidak perlu dilewati.
+4. Periksa dan terapkan. Pratinjau menampilkan angka di file, angka yang dipakai, nilai proyek sekarang, dan baku mutu.
+   Proyek baru berubah setelah tombol "Ya, terapkan" ditekan, dan bisa diurungkan.
+
+Pemeriksaan angka
+- Tulisan asli di file dicocokkan lagi dengan angka dari AI. Yang tidak cocok tidak dicentang.
+- Satuan dikonversi ke satuan database, termasuk nitrat sebagai NO3, amonia sebagai NH3, dan fosfat sebagai PO4.
+- Ditandai: satuan tidak dikenal, titik yang bisa berarti ribuan atau desimal, logam total, krom total yang dikira
+  krom heksavalen, pH dan DO yang tidak wajar, serta BOD yang lebih besar dari COD.
+- Baris yang meragukan bisa dimintakan baca ulang ke AI dengan satu tombol. Jawabannya memperbarui baris itu saja.
+
+Lain-lain
+- Data masuk ke Beban pencemar dan Usulan baku mutu. Untuk Simulasi, tekan Isi dari proyek aktif.
+- Mulai dari nol juga menghapus jawaban AI yang tersimpan.
+- Pustaka pdf.js tidak dipakai lagi.
+
+Hitungan tidak berubah dari v6.7.

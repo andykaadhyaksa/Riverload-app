@@ -1,0 +1,10 @@
+RiverLoad v6.9
+
+Lebar dan kedalaman dari SandGIS
+- Kotak Lebar dan Kedalaman rata-rata terisi otomatis dari penampang .riverseg, dan ikut berubah saat debit diganti.
+- Perbaikan: langkah 4 menolak menghitung bila dua kotak itu kosong, walau geometri SandGIS aktif.
+- Bila sebagian segmen tidak punya penampang, isian boleh diketik sendiri. Dikosongkan berarti kembali ke rata-rata SandGIS.
+- Isian manual tidak hilang. Angkanya kembali saat geometri dimatikan atau dilepas, untuk tiap musim.
+- Debit di dalam file .riverseg dipakai hanya bila debit di RiverLoad masih kosong.
+- Laporan Excel memuat lebar dan kedalaman rata-rata dari penampang.
+- Tulisan "penampang DEM" disesuaikan, karena penampang bisa juga berasal dari SHP kontur.

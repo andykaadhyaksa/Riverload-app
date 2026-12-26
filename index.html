@@ -1863,6 +1863,7 @@ tbody tr:last-child td{border-bottom:0}
 .sm-sample{border:1px solid var(--dry-ln);background:var(--dry-bg);border-radius:var(--r);color:var(--c-dry)}
 .sm-geo-empty{border:0;background:none;padding:0;font-size:13px}
 .sm-geo-note{border-left:0;border-radius:8px}
+.sm-f input[readonly]{background:var(--bg2);border-color:transparent;font-weight:600;cursor:default}
 .sm-model{padding:0}
 .hm-seg button{font-family:var(--body)}
 @media (min-width:1001px){
@@ -2179,7 +2180,7 @@ select:not([multiple]):not([size]){background-image:var(--sel-arrow)!important;b
         <tr><th scope="row">IV</th><td>Mengairi pertanaman</td><td>12</td><td>80</td><td>≥ 1</td></tr></tbody></table>
       <p class="h5-n">Nilai dalam mg/L, PP 22/2021 Lampiran VI.</p></section>
   </div>
-  <footer class="h5-end"><b>RiverLoad v6.8</b><span>Acuan: PP 22/2021 Lampiran VI, PermenLHK P.21/2021, Kepdirjen PPKL 114/2024.</span><span>© 2024 Andyka Adhyaksa Sumarno. Hasil perhitungan bersifat referensial.</span></footer>
+  <footer class="h5-end"><b>RiverLoad v6.9</b><span>Acuan: PP 22/2021 Lampiran VI, PermenLHK P.21/2021, Kepdirjen PPKL 114/2024.</span><span>© 2024 Andyka Adhyaksa Sumarno. Hasil perhitungan bersifat referensial.</span></footer>
 </div><!-- /page-home -->
 
 <div class="page" id="page-setting"><div class="ph"><div><h1 class="ph-title">Pengaturan</h1><div class="ph-sub">Tampilan, penyimpanan, performa perangkat, dan diagnostik.</div></div></div><div class="se5" id="se5"></div></div>
@@ -2269,7 +2270,7 @@ select:not([multiple]):not([size]){background-image:var(--sel-arrow)!important;b
       <details class="sm-q2p" id="sm-alurw"><summary>Koordinat alur untuk peta sebaran (opsional)</summary><label class="sm-f"><span>Satu titik per baris dari hulu ke hilir: lintang; bujur; jarak km (jarak boleh dikosongkan)</span><textarea id="sm-alur" spellcheck="false" placeholder="0,5727; 121,9724; 0"></textarea></label><p class="q3-err" id="sm-alur-err" role="alert"></p><button class="rl-btn" type="button" id="sm-alur-ok">Simpan koordinat</button><p class="q3-n" id="sm-alur-st" role="status"></p></details>
     </div>
     <div class="sm-card" id="sm-hy" hidden>
-      <div class="sm-card-hd"><div><h2>Hidraulika penampang sungai</h2><p>Dari penampang DEM SandGIS dengan persamaan Manning pada debit tiap titik (debit bertambah di hilir tiap sumber). DEM tidak merekam dasar di bawah muka air saat perekaman, jadi kedalaman ini estimasi. Bila ada data ukur, sesuaikan n Manning atau kedalaman tersembunyi.</p></div></div>
+      <div class="sm-card-hd"><div><h2>Hidraulika penampang sungai</h2><p>Dari penampang SandGIS dengan persamaan Manning pada debit tiap titik (debit bertambah di hilir tiap sumber). DEM dan kontur tidak merekam dasar di bawah muka air, jadi kedalaman ini estimasi. Bila ada data ukur, sesuaikan n Manning atau kedalaman tersembunyi.</p></div></div>
       <div class="sm-form">
         <label class="sm-f"><span>Koefisien Manning n</span><input id="sm-nm" type="number" step="0.005" min="0.01" max="0.2" inputmode="decimal"></label>
         <label class="sm-f"><span>Kedalaman tersembunyi di bawah muka air DEM <em>m</em></span><input id="sm-dz" type="number" step="0.1" min="0" max="10" inputmode="decimal"></label>
@@ -4205,7 +4206,7 @@ function buildReport() {
   const qWet=pNum(document.getElementById('q-wet').value);
 
   document.getElementById('rpt-meta').innerHTML=
-    new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})+'<br>RiverLoad v6.8, PP 22/2021';
+    new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})+'<br>RiverLoad v6.9, PP 22/2021';
 
   document.getElementById('rpt-river').innerHTML=[
     ['Nama Sungai',rn],
@@ -13095,9 +13096,11 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
         var v = parseFloat(String(this.value).replace(',', '.')); if(!isFinite(v) || v < 0) return;
         var k = FIELDS[id];
         if(k === 'B') v = Math.max(1, v); if(k === 'h') v = Math.max(0.05, v); if(k === 'L') v = Math.max(0.1, v); if(k === 'a') v = Math.max(0.05, v);
-        S[k] = v; save(); syncHead(); if(k === 'L'){ drawLine(); renderLoc(true); } if(k === 'B' || k === 'h'){ HY = null; }
+        S[k] = v; if((k === 'B' || k === 'h') && S.bhM) delete S.bhM[S.season === 'wet' ? 'wet' : 'dry']; save(); syncHead(); if(k === 'L'){ drawLine(); renderLoc(true); } if(k === 'B' || k === 'h'){ HY = null; }
       });
     });
+    // dikosongkan: kembali ke rata-rata SandGIS bila ada
+    ['sm-w', 'sm-h'].forEach(function(id){ $(id).addEventListener('change', function(){ if(this.value === '' && !this.readOnly && geoOn() && hyPrep().nSec){ S.B = S.h = null; this.blur(); syncFields(); } }); });
     $('sm-fill').onclick = fillFromProject;
   }
 
@@ -14939,7 +14942,7 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
         (b != null && !mn ? '<td class="r' + (s.C > cm ? ' ng' : ' ok') + '"' + (cm <= 0 ? ' title="Sumber lain dan beban hulu sudah menghabiskan daya tampung"' : '') + '>' + (cm <= 0 ? '0 · habis' : fmt(cm)) + '</td>' : '') + '</tr>';
     });
     h += '</tbody></table></div>';
-    if(M.geo) h += '<div class="hm-fn">Geometri: ' + esc(GEO.river.name || 'sungai') + ' dari ' + esc(GEO.app || 'SandGIS') + ' (' + hyPrep().nSec + ' penampang DEM, n Manning ' + fmt(S.nM) + (S.dz > 0 ? ', kedalaman tersembunyi ' + fmt(S.dz, 'm') : '') + '). Kecepatan dan pengenceran lateral memakai lebar dan kedalaman lokal; kedalaman basah adalah estimasi Manning karena DEM tidak merekam dasar di bawah muka air.</div>';
+    if(M.geo) h += '<div class="hm-fn">Geometri: ' + esc(GEO.river.name || 'sungai') + ' dari ' + esc(GEO.app || 'SandGIS') + ' (' + hyPrep().nSec + ' penampang' + (geoKontur() ? ' dari SHP kontur' : ' DEM') + ', n Manning ' + fmt(S.nM) + (S.dz > 0 ? ', kedalaman tersembunyi ' + fmt(S.dz, 'm') : '') + '). Kecepatan dan pengenceran lateral memakai lebar dan kedalaman lokal; kedalaman basah adalah estimasi Manning karena DEM dan kontur tidak merekam dasar di bawah muka air.</div>';
     h += '<div class="hm-fn">Rata-rata penampang dihitung dengan ' + (M.q2 ? (M.full ? 'QUAL2Kw 5.1 (rata-rata harian tiap ruas)' : 'kinetika ringkas') + ', dan pencampuran di titik buangan dengan neraca massa' : 'neraca massa C = (Q<sub>s</sub>C<sub>hulu</sub> + ΣQ<sub>i</sub>C<sub>i</sub>)/(Q<sub>s</sub> + ΣQ<sub>i</sub>)') + (M.decay ? ' dengan peluruhan orde-1 k = ' + fmt(S.k) + '/hari' : '') + '. Sebaran di dekat outlet memakai model plume tepi dengan dispersi lateral E<sub>y</sub> = α·h·u* (α = ' + fmt(S.a) + ', u* ≈ 0,1·u) dan pantulan di kedua tepi; panjang zona campur L ≈ 0,4·u·B²/E<sub>y</sub> (Fischer dkk., 1979). C maks diizinkan = [BM·(Q<sub>s</sub>+ΣQ) − Q<sub>s</sub>C<sub>hulu</sub> − ΣQ<sub>j</sub>C<sub>j</sub>]/Q<sub>i</sub>, konservatif seperti menu Usulan Baku Mutu.</div>';
     $('sm-res').innerHTML = h;
     $('sm-mttl').innerHTML = '<b>' + esc(row().name) + '</b> · Kelas ' + ['I','II','III','IV'][S.cls - 1] + ' · ' + fmt(S.Qs, 'm³/s') + (M.geo ? ' · geometri SandGIS (lebar ' + fmt(Math.min.apply(null, M.Bx)) + '–' + fmt(Math.max.apply(null, M.Bx)) + ' m)' : ' · lebar ' + fmt(S.B, 'm')) + ' · ' + M.srcs.length + ' sumber · ' + fmt(M.L, 'km');
@@ -14969,7 +14972,7 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
   function validate(to){
     if(to >= 2){
       if(!(S.Qs > 0)){ rlNotify && rlNotify('Isi debit sungai hulu terlebih dahulu.', 'warn'); return 1; }
-      if(!BASE && !geoOn() && !(S.B > 0 && S.h > 0)){ rlNotify && rlNotify('Isi lebar dan kedalaman sungai terlebih dahulu.', 'warn'); return 1; }
+      geoBh(); if(!BASE && !(S.B > 0 && S.h > 0)){ rlNotify && rlNotify('Isi lebar dan kedalaman sungai terlebih dahulu.', 'warn'); return 1; }
       if(!S.src.some(function(s){ return s.q > 0; })){ rlNotify && rlNotify('Tambahkan minimal satu sumber air limbah dengan debit > 0.', 'warn'); return 1; }
     }
     if(to >= 3){
@@ -15032,7 +15035,7 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
   function renderGeo(){
     var body = $('sm-geo-body'); if(!body) return;
     if(!GEO){
-      body.innerHTML = '<div class="sm-geo-empty">' + rlIcon('map') + '<div><b>Belum ada geometri sungai.</b> Di SandGIS, buka Analisis, Segmentasi Sungai, tentukan hulu dan hilir, unggah DEM (TIF/DEMNAS) bila ada, lalu klik <b>Simpan file .riverseg</b>. Tanpa file ini simulasi memakai lebar dan kedalaman rata-rata.</div></div>';
+      body.innerHTML = '<div class="sm-geo-empty">' + rlIcon('map') + '<div><b>Belum ada geometri sungai.</b> Di SandGIS, buka Analisis, Segmentasi Sungai, tentukan hulu dan hilir, unggah DEM (TIF/DEMNAS) atau SHP kontur, lalu klik <b>Simpan file .riverseg</b>. Tanpa file ini simulasi memakai lebar dan kedalaman rata-rata.</div></div>';
       geoSync(); return;
     }
     var H = hyPrep(), R = GEO.river, segs = GEO.segments, pts = ptsIn();
@@ -15041,7 +15044,7 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
     function it(l, v){ kv.push('<div><span>' + l + '</span><b>' + v + '</b></div>'); }
     it('Sungai', esc(R.name || '–')); it('Panjang hulu–hilir', fmt(R.length_m / 1000, 'km'));
     it('Segmen', segs.length + ' × ±' + fmt((GEO.segmentation && GEO.segmentation.segment_length_m) || R.length_m / segs.length, 'm'));
-    it('Penampang DEM', H.nSec + ' dari ' + segs.length + ' segmen' + (GEO.dem && GEO.dem.res_m ? ' · resolusi ' + fmt(GEO.dem.res_m, 'm') : ''));
+    it('Penampang', H.nSec + ' dari ' + segs.length + (geoKontur() ? ' · SHP kontur' : ' segmen' + (GEO.dem && GEO.dem.res_m ? ' · resolusi ' + fmt(GEO.dem.res_m, 'm') : '')));
     it('Elevasi hulu / hilir', R.z_hulu != null ? fmt(R.z_hulu) + ' / ' + fmt(R.z_hilir) + ' m' : '–');
     it('Kemiringan rata-rata', R.mean_slope != null ? fmt(R.mean_slope * 1000) + ' m/km' : '–');
     it('Titik di sekitar sungai', pts.length);
@@ -15059,10 +15062,32 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
       '<div class="sm-geo-sub"><b>Titik outfall dari peta</b><span>Centang titik yang menjadi sumber air limbah. Jarak dari hulu dan tepi masuk diisi otomatis; debit dan konsentrasi tetap diisi di tabel sumber.</span></div>' +
       '<div class="sm-tbl-wrap"><table class="sm-tbl sm-geo-pts"><thead><tr><th scope="col" style="width:34px"></th><th scope="col">Titik</th><th scope="col" class="r">Jarak dari hulu <em>km</em></th><th scope="col">Tepi</th><th scope="col" class="r">Dari as <em>m</em></th><th scope="col">Jadikan</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (pts.length ? '<div class="sm-geo-acts"><button class="rl-btn pri" type="button" id="sm-geo-apply">' + rlIcon('pin') + 'Pakai sebagai lokasi sumber</button></div>' : '') +
-      '<div class="hm-fn">' + (H.nSec ? 'Kedalaman, lebar basah dan kecepatan dihitung dari bentuk penampang DEM dengan persamaan Manning pada debit tiap titik (atur n Manning di langkah 2). ' : 'File tidak memuat penampang DEM: lebar dan kedalaman rata-rata di bawah tetap dipakai; alur, jarak dan kemiringan dari file. ') +
-      'DEM hanya merekam permukaan di atas air saat perekaman, sehingga dasar sungai di bawahnya adalah estimasi.</div>';
+      '<div class="hm-fn">' + (H.nSec ? 'Kedalaman, lebar basah dan kecepatan dihitung dari bentuk penampang SandGIS dengan persamaan Manning pada debit tiap titik (atur n Manning di langkah 2). ' : 'File tidak memuat penampang: lebar dan kedalaman rata-rata di bawah tetap dipakai; alur, jarak dan kemiringan dari file. ') +
+      'DEM dan kontur tidak merekam dasar sungai di bawah muka air, sehingga kedalamannya adalah estimasi.</div>';
     geoSync();
   }
+  /* v6.9: lebar dan kedalaman rata-rata diisi dari penampang SandGIS.
+     Rata-rata ditimbang panjang segmen, pada debit sungai ditambah sumber di hulunya. Isian manual disimpan
+     per musim di S.bhM dan kembali dipakai saat geometri dimatikan atau dilepas. */
+  function geoMean(){
+    if(!(S.Qs > 0)) return null;
+    var w = 0, o = { B:0, h:0, Bn:Infinity, Bx:0, hn:Infinity, hx:0 };
+    hyPrep().segs.forEach(function(g){
+      if(!g.sec) return; var r = hySeg(g, geoQAt(g.m)), l = Math.max(1e-6, g.b - g.a);
+      w += l; o.B += l * r.B; o.h += l * r.h; o.Bn = Math.min(o.Bn, r.B); o.Bx = Math.max(o.Bx, r.B); o.hn = Math.min(o.hn, r.h); o.hx = Math.max(o.hx, r.h);
+    });
+    if(!(w > 0)) return null; o.B = +(o.B / w).toPrecision(4); o.h = +(o.h / w).toPrecision(4); return o.B > 0 && o.h > 0 ? o : null;
+  }
+  function geoBh(){ // null bila isian manual yang berlaku
+    var k = S.season === 'wet' ? 'wet' : 'dry', H = geoOn() && !BASE ? hyPrep() : null, sm = S.bhM && S.bhM[k], man = sm || { B:S.B, h:S.h }, b = S.B, h = S.h, r = null;
+    if(H && H.nSec && (H.nSec === H.segs.length || !(man.B > 0 && man.h > 0))){
+      if(!sm){ S.bhM = S.bhM || {}; S.bhM[k] = { B:S.B > 0 ? S.B : null, h:S.h > 0 ? S.h : null }; }
+      r = { penuh:H.nSec === H.segs.length, m:geoMean() }; S.B = r.m ? r.m.B : null; S.h = r.m ? r.m.h : null;
+    } else if(sm){ S.B = sm.B; S.h = sm.h; delete S.bhM[k]; }
+    if(S.B !== b || S.h !== h || !!sm !== !!r) save();
+    return r;
+  }
+  function geoKontur(){ return !!(GEO && GEO.segments.some(function(g){ return g.section && /^kontur/.test(g.section.method || ''); })); }
   function geoSync(){
     var on = geoOn();
     var len = $('sm-len'); if(len){ if(on){ S.L = geoL(); if(document.activeElement !== len) len.value = +S.L.toFixed(3); } len.disabled = on; len.title = on ? 'Panjang dari geometri SandGIS' : ''; }
@@ -15070,8 +15095,19 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
     if(lt) lt.textContent = on ? ' · dari SandGIS' : '';
     var w = $('sm-w'), note = $('sm-geo-bh');
     if(w && !note){ note = document.createElement('p'); note.id = 'sm-geo-bh'; note.className = 'sm-geo-note'; w.closest('.sm-form').after(note); }
-    if(note){ var H = on ? hyPrep() : null; note.hidden = !on; if(on) note.textContent = H.nSec ? (H.nSec === H.segs.length ? 'Geometri SandGIS aktif: lebar, kedalaman dan kecepatan diambil dari penampang tiap segmen. Lebar dan kedalaman rata-rata di atas tidak dipakai.' : 'Geometri SandGIS aktif: ' + (H.segs.length - H.nSec) + ' segmen tanpa penampang DEM memakai lebar dan kedalaman rata-rata di atas.') : 'Geometri SandGIS aktif tanpa penampang DEM: lebar dan kedalaman rata-rata di atas tetap dipakai.'; }
-    if(on){ try{ var h0 = hyAt(0, S.Qs); $('sm-u').textContent = fmt(h0.u, 'm/s') + ' di hulu (penampang)'; $('sm-us').textContent = fmt(0.1 * h0.u, 'm/s') + ' · E_y ≈ ' + fmt(S.a * h0.h * 0.1 * h0.u, 'm²/s'); }catch(e){} }
+    if(note){
+      var H = on ? hyPrep() : null, A = geoBh(), m = A && A.m, t = '';
+      [['sm-w', S.B], ['sm-h', S.h]].forEach(function(f){
+        var e = $(f[0]); e.readOnly = !!(A && A.penuh); if(document.activeElement !== e || e.readOnly) e.value = f[1] == null ? '' : f[1];
+      });
+      if(A && !m) t = 'Isi debit sungai hulu. Lebar dan kedalaman lalu dihitung dari penampang SandGIS.';
+      else if(A) t = 'Rata-rata dari ' + H.nSec + ' penampang SandGIS pada debit ini: lebar ' + fmt(m.Bn) + ' sampai ' + fmt(m.Bx) + ' m, kedalaman ' + fmt(m.hn) + ' sampai ' + fmt(m.hx) + ' m. ' +
+        (A.penuh ? 'Model memakai angka tiap segmen, bukan rata-ratanya.' : (H.segs.length - H.nSec) + ' segmen tanpa penampang memakai rata-rata ini. Ketik angka lain bila ada data ukur.') + (geoKontur() ? ' Bentuk penampang diperkirakan dari SHP kontur.' : '');
+      else if(on) t = H.nSec ? (H.segs.length - H.nSec) + ' segmen tanpa penampang memakai lebar dan kedalaman di atas. Kosongkan salah satunya untuk memakai rata-rata dari SandGIS.' : 'File SandGIS ini tidak berisi penampang, jadi lebar dan kedalaman perlu diisi.';
+      note.hidden = !t; note.textContent = t;
+    }
+    var ul = $('sm-u').parentNode.querySelector('span'); ul.textContent = on ? 'Kecepatan aliran di hulu (Manning)' : 'Kecepatan aliran (Q / lebar × kedalaman)';
+    if(on){ try{ var h0 = hyAt(0, S.Qs); $('sm-u').textContent = fmt(h0.u, 'm/s'); $('sm-us').textContent = fmt(0.1 * h0.u, 'm/s') + ' · E_y ≈ ' + fmt(S.a * h0.h * 0.1 * h0.u, 'm²/s'); }catch(e){} }
     var hy = $('sm-hy'); if(hy) hy.hidden = !on;
     var nm = $('sm-nm'), dz = $('sm-dz'); if(nm && document.activeElement !== nm) nm.value = S.nM; if(dz && document.activeElement !== dz) dz.value = S.dz;
   }
@@ -15082,11 +15118,13 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
       var o = null; try{ o = JSON.parse(rd.result); }catch(e){}
       if(!geoValid(o)){ window.rlNotify && rlNotify('File bukan geometri .riverseg yang valid. Buat ulang dari SandGIS v6.1 (Segmentasi Sungai, Simpan file .riverseg).', 'warn', 7000); return; }
       GEO = o; HY = null; GP = null; S.useGeo = true; S.L = geoL(); geoDefaults();
+      var fl = o.river.flow, fq = !!(fl && fl.discharge_m3s > 0 && !(S.Qs > 0)); // debit di file hanya dipakai bila debit di sini masih kosong
+      if(fq){ S.Qs = +fl.discharge_m3s; if(fl.manning_n >= 0.01 && fl.manning_n <= 0.2) S.nM = +fl.manning_n; }
       try{ localStorage.setItem('rl_sim_geo', JSON.stringify(o)); }catch(e){ window.rlNotify && rlNotify('Geometri dipakai, tetapi tidak muat disimpan di peramban (berkas terlalu besar). Impor ulang setelah memuat ulang halaman.', 'warn', 7000); }
       save(); renderGeo(); syncFields();
       var H = hyPrep();
       var outS = S.src.filter(function(s){ return +s.x > S.L; }).map(function(s){ return s.name; });
-      window.rlNotify && rlNotify('Geometri ' + (o.river.name || 'sungai') + ' dimuat: ' + fmt(o.river.length_m / 1000, 'km') + ', ' + o.segments.length + ' segmen, ' + H.nSec + ' penampang DEM, ' + ptsIn().length + ' titik.' + (outS.length ? ' Lokasi ' + outS.join(', ') + ' melewati panjang sungai ini; pakai titik outfall di bawah atau ubah di langkah 2.' : ''), outS.length ? 'warn' : 'ok', 8000);
+      window.rlNotify && rlNotify('Geometri ' + (o.river.name || 'sungai') + ' dimuat: ' + fmt(o.river.length_m / 1000, 'km') + ', ' + o.segments.length + ' segmen, ' + H.nSec + ' penampang, ' + ptsIn().length + ' titik.' + (fq ? ' Debit hulu ' + fmt(S.Qs, 'm³/s') + ' diambil dari file.' : '') + (outS.length ? ' Lokasi ' + outS.join(', ') + ' melewati panjang sungai ini; pakai titik outfall di bawah atau ubah di langkah 2.' : ''), outS.length ? 'warn' : 'ok', 8000);
     };
     rd.readAsText(f);
   }
@@ -15212,7 +15250,7 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
     el('text', { x:W - m.r - 4, y:Y(wse) - 5, 'text-anchor':'end', fill:'#2f6fb0', 'font-size':10.5, 'font-weight':600, 'font-family':f }, svg).textContent = 'B ' + fmt(r.B) + ' m · d ' + fmt(r.d) + ' m · u ' + fmt(r.u) + ' m/s';
     el('text', { x:m.l + 4, y:m.t + 8, fill:tc, 'font-size':10, 'font-family':f }, svg).textContent = 'Kiri';
     el('text', { x:W - m.r - 4, y:m.t + 8, 'text-anchor':'end', fill:tc, 'font-size':10, 'font-family':f }, svg).textContent = 'Kanan';
-    el('text', { x:m.l + 4, y:Hh - m.b - 6, fill:tc, 'font-size':10, 'font-family':f }, svg).textContent = o.sec ? 'Penampang DEM' + (S.dz > 0 ? ' + dasar tersembunyi ' + fmt(S.dz) + ' m' : '') : 'Tanpa penampang: persegi rata-rata';
+    el('text', { x:m.l + 4, y:Hh - m.b - 6, fill:tc, 'font-size':10, 'font-family':f }, svg).textContent = o.sec ? 'Penampang ' + (geoKontur() ? 'kontur' : 'DEM') + (S.dz > 0 ? ' + dasar tersembunyi ' + fmt(S.dz) + ' m' : '') : 'Tanpa penampang: persegi rata-rata';
   }
 
   bindData(); syncFields(); renderSrcTable(); renderGeo();
@@ -16250,11 +16288,11 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
   function skTukar(m){
     var a = skSin(); if(m === a) return; S.mus = S.mus || {}; S.mus[a] = skSnap(); S.src.forEach(function(s){ s.tm = s.tm || {}; s.tm[a] = s.qv && s.qv.T != null ? s.qv.T : null; });
     var b = S.mus[m], k; S.season = m;
-    if(!b){ S.q3.v.date = m === 'wet' ? '2026-01-15' : '2026-08-15'; return; }
+    if(!b){ S.q3.v.date = m === 'wet' ? '2026-01-15' : '2026-08-15'; if(S.bhM && S.bhM[a]) S.bhM[m] = Object.assign({}, S.bhM[a]); geoBh(); return; }
     S.Qs = b.Qs; S.B = b.B; S.h = b.h; S.q2.up = Object.assign({}, b.up); S.q3.x.up = Object.assign({}, b.xup); MSV.forEach(function(f){ if(b.v[f] != null) S.q3.v[f] = b.v[f]; else delete S.q3.v[f]; });
     (S.sk.o || []).forEach(function(p){ if(p.id in b.oh){ if(b.oh[p.id] == null) delete p.hulu; else p.hulu = b.oh[p.id]; } });
     S.src.forEach(function(s){ if(!s.tm || !(m in s.tm)) return; s.qv = s.qv || {}; if(s.tm[m] == null) delete s.qv.T; else s.qv.T = s.tm[m]; });
-    k = q2Key() || (skO3('u' + S.no) ? 'u' + S.no : null); S.C0 = k ? skEff('S2', 'up', k) : b.C0; delete S.mus[m];
+    k = q2Key() || (skO3('u' + S.no) ? 'u' + S.no : null); S.C0 = k ? skEff('S2', 'up', k) : b.C0; delete S.mus[m]; geoBh();
   }
   function skDi(m, fn){ var a = skSin(); skTukar(m); try{ return fn(); } finally { skTukar(a); } }
   function skSegar(){ Q3C.key = null; HY = null; save(); syncFields(); renderSrcTable(); renderGeo(); q2Render(true); go(step); if(step === 4) skShow(); }
@@ -16357,8 +16395,8 @@ Q.HEAD=HEAD;Q.table=table;Q.SHEETS=['Hydraulics Summary','Temperature Output','W
   function skQProyek(m){ var e = $(m === 'wet' ? 'q-wet' : 'q-dry'); return e ? pNum(e.value) : 0; }
   // kedua musim diisi bila musimnya sudah ada atau proyek punya debitnya
   function skIsi2(){ var r = skIsi(false), l = skLawan(); if(r !== -1 && !BASE && (skPunya(l) || skQProyek(l) > 0)) skDi(l, function(){ skIsi('hulu'); }); return r; }
-  function skPotret(){ return JSON.stringify({ src:S.src, up:S.q2.up, x:S.q3.x, C0:S.C0, Qs:S.Qs, cls:S.cls, o:S.sk.o || [], mus:S.mus || null, season:S.season, B:S.B, h:S.h, v:S.q3.v }); }
-  function skPulih(t){ var o = JSON.parse(t); S.src = o.src; S.q2.up = o.up; S.q3.x = o.x; S.C0 = o.C0; S.Qs = o.Qs; S.cls = o.cls; S.sk.o = o.o; S.mus = o.mus || {}; S.season = o.season; S.B = o.B; S.h = o.h; S.q3.v = o.v; }
+  function skPotret(){ return JSON.stringify({ src:S.src, up:S.q2.up, x:S.q3.x, C0:S.C0, Qs:S.Qs, cls:S.cls, o:S.sk.o || [], mus:S.mus || null, season:S.season, B:S.B, h:S.h, bhM:S.bhM || null, v:S.q3.v }); }
+  function skPulih(t){ var o = JSON.parse(t); S.src = o.src; S.q2.up = o.up; S.q3.x = o.x; S.C0 = o.C0; S.Qs = o.Qs; S.cls = o.cls; S.sk.o = o.o; S.mus = o.mus || {}; S.season = o.season; S.B = o.B; S.h = o.h; if(o.bhM) S.bhM = o.bhM; else delete S.bhM; S.q3.v = o.v; }
   function skDatar(){ var m = { Qs:S.Qs, cls:S.cls }, ks = SKG[0].k.concat(SKG[2].k, SKG[3].k, (S.sk.o || []).map(function(o){ return o.id; }));
     ks.forEach(function(k){ m['up|' + k] = skGet('up', k); }); S.src.forEach(function(s, i){ m[s.name + '|q'] = +(+s.q).toPrecision(5); ks.forEach(function(k){ m[s.name + '|' + k] = skGet(i, k); m[s.name + '|ub|' + k] = skUb(i, k); }); }); return m; }
   function skDatar2(){ var m = skDatar(), l = skLawan(); if(skPunya(l) && !BASE) skDi(l, function(){ m['l|Qs'] = S.Qs; SKG[0].k.concat(SKG[2].k, SKG[3].k, (S.sk.o || []).map(function(o){ return o.id; })).forEach(function(k){ m['l|' + k] = skGet('up', k); }); }); return m; }
@@ -17378,7 +17416,11 @@ function buildSimInput(D, P, ctx) {
   ctx.cRow = kv('Konsentrasi di hulu (C₀)', +S.C0, X.inp(nfC(+S.C0)), u);
   kv('Panjang ruas yang dimodelkan', P.L, X.tn(NF.d3), 'km');
   if (D.geo) {
-    kv('Geometri penampang', 'Penampang DEM dari SandGIS (' + (D.geo.segs ? D.geo.segs.length : 0) + ' segmen)');
+    kv('Geometri penampang', 'Penampang tiap segmen dari SandGIS (' + (D.geo.segs ? D.geo.segs.length : 0) + ' segmen)');
+    if (+S.B > 0 && +S.h > 0) {
+      kv('Lebar rata-rata dari penampang (B)', +S.B, X.tn(NF.d2), 'm');
+      kv('Kedalaman rata-rata dari penampang (h)', +S.h, X.tn(NF.d2), 'm');
+    }
     kv('Koefisien kekasaran Manning (n)', +D.geo.n, X.inp(NF.d3), '');
     if (+D.geo.dz > 0) kv('Kedalaman tersembunyi di bawah muka air DEM', +D.geo.dz, X.inp(NF.d2), 'm');
   } else {
@@ -17453,7 +17495,7 @@ function buildSimInput(D, P, ctx) {
     'Kondisi tunak (steady state), aliran 1-D dari hulu ke hilir; setiap sumber tercampur sempurna di penampang pada titik buangannya (neraca massa).',
     'Sebaran lateral dekat titik buangan dihitung dengan dispersi lateral Ey = α·h·u* dan metode bayangan tepi sungai (Fischer); "C maksimum penampang" adalah nilai terburuk di lebar sungai.',
     q2 ? 'Mesin kinetika: CBOD cepat/lambat, nitrifikasi bertahap, denitrifikasi, hidrolisis N & P organik, pengendapan, SOD, reaerasi (O\'Connor-Dobbins / Churchill / Owens-Gibbs dipilih otomatis), DO jenuh APHA dengan koreksi elevasi; diintegrasi Runge-Kutta orde 4.' : 'Untuk parameter konservatif konsentrasi hanya berubah karena pengenceran oleh sumber.',
-    D.geo ? 'Kecepatan, lebar dan kedalaman tiap titik dihitung dengan persamaan Manning pada penampang DEM tiap segmen hasil SandGIS.' : 'Kecepatan dihitung dari Q / (B·h) dengan penampang persegi.'
+    D.geo ? 'Kecepatan, lebar dan kedalaman tiap titik dihitung dengan persamaan Manning pada penampang tiap segmen hasil SandGIS.' : 'Kecepatan dihitung dari Q / (B·h) dengan penampang persegi.'
   ].forEach(t => { sh.note(r, 1, lastC, '•  ' + t); r++; });
   return sh;
 }

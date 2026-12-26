@@ -67,3 +67,7 @@ Gerbang antislop v6.8 (mode during, lingkup halaman Impor hasil uji)
 - R-32, R-39 lolos: Tab, Spasi, dan panah berfungsi. Fokus tidak hilang setelah tampilan diperbarui.
 - R-05, R-31 lolos: alasan susunan ditulis di atas.
 - Blok lain tidak tersentuh: tidak ada gradien, kaca, bayangan, lencana, ilustrasi, atau animasi baru.
+
+## v6.9, lebar dan kedalaman dari SandGIS
+- Kotak yang terisi otomatis memakai rupa yang sama dengan Baku mutu (latar redup, tidak bisa diketik), supaya tidak dikira isian.
+- Asal angka dan rentang tiap segmen ditulis di catatan bawah, supaya label pendek dan kotak tetap sejajar.
